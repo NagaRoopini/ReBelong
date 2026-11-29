@@ -1,0 +1,1237 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        :root {
+            --black: #111111;
+            --ivory: #f8f4ed;
+            --cream: #eee5d9;
+            --beige: #d8c5ad;
+            --muted: #77716a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--ivory);
+            color: var(--black);
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        /* HEADER */
+
+        .main-header {
+            background: var(--black);
+            padding: 15px 5%;
+            color: var(--ivory);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            color: var(--ivory);
+            text-decoration: none;
+        }
+
+        .brand:hover {
+            color: white;
+        }
+
+        .brand-symbol {
+            font-size: 43px;
+            line-height: 1;
+            letter-spacing: -8px;
+            padding-right: 12px;
+            border-right: 2px solid var(--beige);
+            font-weight: bold;
+        }
+
+        .brand-name {
+            font-size: 23px;
+            letter-spacing: 9px;
+            white-space: nowrap;
+        }
+
+        .brand-logo {
+            width: 85px;
+            height: 85px;
+            object-fit: contain;
+            display: block;
+            background: #e7e4e0;
+        }
+
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 34px;
+        }
+
+        .main-nav a,
+        .main-nav button {
+            color: var(--ivory);
+            text-decoration: none;
+            font-size: 16px;
+            background: none;
+            border: none;
+            transition: .25s;
+        }
+
+        .main-nav a:hover,
+        .main-nav button:hover {
+            color: var(--beige);
+        }
+
+        .nav-report {
+            border: 1px solid var(--beige) !important;
+            padding: 10px 17px;
+            border-radius: 3px;
+        }
+
+        .nav-report:hover {
+            background: var(--ivory) !important;
+            color: var(--black) !important;
+        }
+
+        .user-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--ivory);
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+        }
+
+        .user-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: var(--cream);
+            color: var(--black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .mobile-menu {
+            display: none;
+            color: var(--ivory);
+            background: transparent;
+            border: 1px solid #777;
+            padding: 7px 12px;
+            font-size: 20px;
+        }
+
+        /* MESSAGES */
+
+        .messages-area {
+            max-width: 1200px;
+            margin: 18px auto;
+            padding: 0 20px;
+            font-family: Arial, sans-serif;
+        }
+
+        /* HERO */
+
+        .hero {
+            padding: 75px 6%;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            background:
+                radial-gradient(circle at 80% 45%, #e8d8c4 0, transparent 34%),
+                var(--ivory);
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            width: 100%;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .hero h1 {
+            font-size: clamp(43px, 5.5vw, 76px);
+            font-weight: bold;
+            line-height: 1.06;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+        }
+
+        .hero-subtitle {
+            font-family: Arial, sans-serif;
+            font-size: clamp(19px, 2.2vw, 27px);
+            color: #37332e;
+            margin-bottom: 28px;
+        }
+
+        .hero-subtitle strong {
+            font-family: Georgia, serif;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+        }
+
+        .btn-dark-custom {
+            display: inline-block;
+            background: var(--black);
+            color: white;
+            padding: 14px 28px;
+            text-decoration: none;
+            border: 1px solid var(--black);
+            border-radius: 3px;
+            transition: .25s;
+        }
+
+        .btn-dark-custom:hover {
+            background: transparent;
+            color: var(--black);
+        }
+
+        .btn-outline-custom {
+            display: inline-block;
+            background: transparent;
+            color: var(--black);
+            padding: 14px 28px;
+            text-decoration: none;
+            border: 1px solid #b9a68f;
+            border-radius: 3px;
+            transition: .25s;
+        }
+
+        .btn-outline-custom:hover {
+            background: var(--black);
+            color: white;
+        }
+
+        /* HERO VISUAL */
+
+        .hero-visual {
+            min-height: 360px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #e7d5bf 0%, #f1e8dc 65%, transparent 66%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .visual-circle {
+            width: 290px;
+            height: 290px;
+            border-radius: 50%;
+            background: #e2d0ba;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .backpack {
+            width: 155px;
+            height: 190px;
+            background: #171717;
+            border-radius: 48px 48px 25px 25px;
+            position: relative;
+            box-shadow: 15px 18px 25px #8d7d6a55;
+        }
+
+        .backpack:before {
+            content: "";
+            position: absolute;
+            width: 65px;
+            height: 35px;
+            border: 9px solid #171717;
+            border-bottom: 0;
+            border-radius: 30px 30px 0 0;
+            top: -23px;
+            left: 45px;
+        }
+
+        .backpack:after {
+            content: "";
+            position: absolute;
+            width: 105px;
+            height: 65px;
+            border: 2px solid #a18e78;
+            border-radius: 10px 10px 18px 18px;
+            bottom: 20px;
+            left: 25px;
+        }
+
+        .backpack-zip {
+            position: absolute;
+            width: 2px;
+            height: 75px;
+            background: #b49c7f;
+            right: 27px;
+            top: 38px;
+            z-index: 2;
+        }
+
+        .pin-symbol {
+            position: absolute;
+            top: 20px;
+            right: 23%;
+            font-size: 53px;
+            color: #fff9ef;
+            z-index: 3;
+        }
+
+        .visual-caption {
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 13px;
+            letter-spacing: 3px;
+            white-space: nowrap;
+            color: #625747;
+        }
+
+        /* STATISTICS */
+
+        .stats-section {
+            background: #f0e8dd;
+            padding: 28px 6%;
+            border-top: 1px solid #e7dacb;
+            border-bottom: 1px solid #e7dacb;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 10px;
+            border-right: 1px solid #cbb9a3;
+        }
+
+        .stat-item:last-child {
+            border-right: none;
+        }
+
+        .stat-item h2 {
+            font-size: 37px;
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+
+        .stat-item p {
+            font-family: Arial, sans-serif;
+            color: var(--muted);
+            margin: 0;
+            font-size: 14px;
+        }
+
+        /* SECTION HEADINGS */
+
+        .section-heading {
+            font-size: clamp(30px, 4vw, 43px);
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--muted);
+            font-family: Arial, sans-serif;
+            margin-bottom: 35px;
+        }
+
+        /* SEARCH AND FILTER */
+
+        .items-section {
+            padding-top: 65px;
+            padding-bottom: 55px;
+        }
+
+        .search-form {
+            max-width: 1050px;
+            margin: 0 auto 45px;
+        }
+
+        .search-input {
+            min-height: 52px;
+            border: 1px solid #d4c2ad;
+            border-radius: 5px;
+            padding: 12px 18px;
+            background: #fffdf9;
+            font-family: Arial, sans-serif;
+        }
+
+        .search-input:focus,
+        .filter-select:focus {
+            border-color: #9d8467;
+            box-shadow: 0 0 0 3px #d8c5ad55;
+        }
+
+        .search-button {
+            min-height: 52px;
+            padding: 10px 28px;
+            background: var(--black);
+            color: white;
+            border: 1px solid var(--black);
+            border-radius: 4px;
+        }
+
+        .search-button:hover {
+            background: #39332d;
+        }
+
+        .filter-select {
+            min-height: 45px;
+            border: 1px solid #d4c2ad;
+            border-radius: 30px;
+            background-color: transparent;
+            padding-left: 17px;
+            font-family: Arial, sans-serif;
+        }
+
+        .clear-link {
+            color: #77716a;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .clear-link:hover {
+            color: var(--black);
+            text-decoration: underline;
+        }
+
+        /* ITEM CARDS */
+
+        .item-card {
+            background: #fffdf9;
+            border: 1px solid #eee4d8;
+            border-radius: 7px;
+            overflow: hidden;
+            height: 100%;
+            transition: transform .25s, box-shadow .25s;
+        }
+
+        .item-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px #30271914;
+        }
+
+        .item-image {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .no-image {
+            height: 220px;
+            background: #eee5d9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #817565;
+            font-family: Arial, sans-serif;
+        }
+
+        .item-card .card-body {
+            padding: 23px;
+        }
+
+        .item-badge {
+            display: inline-block;
+            padding: 7px 13px;
+            background: var(--black);
+            color: white;
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 2px;
+        }
+
+        .item-card h5 {
+            font-size: 22px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .item-meta {
+            color: #82796e;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+        }
+
+        .item-description {
+            color: #5e5952;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .empty-state {
+            background: #f0e8dd;
+            padding: 55px 20px;
+            text-align: center;
+            border-radius: 7px;
+            color: #645b50;
+        }
+
+        /* PAGINATION */
+
+        .pagination {
+            gap: 8px;
+        }
+
+        .page-link {
+            color: var(--black);
+            background: transparent;
+            border: 1px solid #d4c2ad;
+            border-radius: 3px !important;
+            padding: 10px 17px;
+        }
+
+        .page-link:hover,
+        .page-item.active .page-link {
+            background: var(--black);
+            color: white;
+            border-color: var(--black);
+        }
+
+        /* MISSION */
+
+        .mission-section {
+            padding: 65px 6%;
+            background: #f0e8dd;
+            text-align: center;
+        }
+
+        .mission-card {
+            background: #faf6ef;
+            padding: 30px 20px;
+            height: 100%;
+            border: 1px solid #e3d5c4;
+            border-radius: 6px;
+        }
+
+        .mission-icon {
+            font-size: 35px;
+            margin-bottom: 13px;
+        }
+
+        .mission-card h5 {
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .mission-card p {
+            font-family: Arial, sans-serif;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--black);
+            color: var(--ivory);
+            padding: 45px 20px 25px;
+            text-align: center;
+        }
+
+        .footer-brand {
+            font-size: 27px;
+            letter-spacing: 7px;
+            margin-bottom: 8px;
+        }
+
+        footer p {
+            color: #c9bba9;
+        }
+
+        footer small {
+            color: #a69a8c;
+            font-family: Arial, sans-serif;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .brand-name {
+                font-size: 17px;
+                letter-spacing: 5px;
+            }
+
+            .main-nav {
+                gap: 15px;
+            }
+
+            .hero {
+                padding: 55px 5%;
+            }
+
+            .hero-visual {
+                min-height: 300px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .brand-logo {
+                width: 65px;
+                height: 65px;
+            }
+        }
+        @media (max-width: 700px) {
+            .main-header {
+                padding: 15px 5%;
+            }
+
+            .header-inner {
+                flex-wrap: wrap;
+            }
+
+            .brand-symbol {
+                font-size: 34px;
+            }
+
+            .brand-name {
+                font-size: 15px;
+                letter-spacing: 4px;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .main-nav {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 15px;
+                padding: 18px 0 5px;
+            }
+
+            .main-nav.show {
+                display: flex;
+            }
+
+            .main-nav a,
+            .main-nav button {
+                text-align: left;
+                padding: 7px 0;
+            }
+
+            .hero {
+                padding: 55px 22px 35px;
+                text-align: center;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 46px;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                min-height: 290px;
+            }
+
+            .visual-circle {
+                width: 230px;
+                height: 230px;
+            }
+
+            .backpack {
+                transform: scale(.8);
+            }
+
+            .stat-item {
+                border-right: none;
+                border-bottom: 1px solid #cbb9a3;
+                padding: 18px;
+            }
+
+            .stat-item:last-child {
+                border-bottom: none;
+            }
+
+            .items-section {
+                padding: 45px 18px;
+            }
+
+            .mission-section {
+                padding: 45px 20px;
+            }
+
+            .profile-dropdown-btn {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                background: transparent;
+                border: none;
+                color: var(--ivory);
+                padding: 0;
+            }
+
+            .profile-dropdown-btn::after {
+                color: var(--ivory);
+            }
+
+            .profile-dropdown-btn .user-avatar {
+                border: 2px solid var(--ivory);
+                width: 42px;
+                height: 42px;
+            }
+
+            .dropdown-menu {
+                background: #fffdf9;
+                border: 1px solid #e3d5c4;
+                border-radius: 5px;
+                padding: 8px;
+                min-width: 165px;
+                margin-top: 12px !important;
+            }
+
+            .dropdown-item {
+                color: #171717 !important;
+                font-family: Arial, sans-serif;
+                font-size: 14px !important;
+                padding: 10px 12px;
+            }
+
+            .dropdown-item:hover {
+                background: #eee5d9;
+                color: #111 !important;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="main-header">
+        <div class="header-inner">
+
+            <a href="{% url 'home' %}" class="brand">
+                <img src="{% static 'logo.png' %}"
+                    alt="ReBelong Logo"
+                    class="brand-logo">
+            </a>
+
+            <button class="mobile-menu" type="button"
+                    onclick="document.getElementById('mainNav').classList.toggle('show')"
+                    aria-label="Toggle navigation">
+                ☰
+            </button>
+
+            <nav class="main-nav" id="mainNav">
+
+                <a href="/">Home</a>
+
+                {% if user.is_authenticated %}
+
+                    <a href="{% url 'report_item' %}">
+                        Report Item
+                    </a>
+
+                    <a href="{% url 'my_reports' %}">
+                        My Reports
+                    </a>
+
+                    <div class="dropdown">
+
+                        <button class="profile-dropdown-btn dropdown-toggle"
+                                type="button"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false">
+
+                            {% if user.profile.image %}
+                                <img src="{{ user.profile.image.url }}"
+                                    alt="Profile"
+                                    class="user-avatar">
+                            {% else %}
+                                <span class="user-avatar">
+                                    {{ user.username|first|upper }}
+                                </span>
+                            {% endif %}
+
+                        </button>
+
+                        <ul class="dropdown-menu dropdown-menu-end">
+
+                            <li>
+                                <a class="dropdown-item"
+                                href="{% url 'profile' %}">
+                                    My Profile
+                                </a>
+                            </li>
+
+                            <li><hr class="dropdown-divider"></li>
+
+                            <li>
+                                <form method="POST" action="{% url 'logout' %}">
+                                    {% csrf_token %}
+                                    <button type="submit"
+                                            class="dropdown-item">
+                                        Logout
+                                    </button>
+                                </form>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                {% else %}
+
+                    <a href="{% url 'login' %}">Login</a>
+
+                    <a href="{% url 'register' %}" class="nav-report">
+                        Get Started
+                    </a>
+
+                {% endif %}
+
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- MESSAGES -->
+    {% if messages %}
+        <div class="messages-area">
+            {% for message in messages %}
+                <div class="alert alert-info alert-dismissible fade show"
+                     role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close"
+                            data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div>
+
+                <h1>
+                    Lost Something?<br>
+                    Found Something?
+                </h1>
+
+                <p class="hero-subtitle">
+                    Report it. Find it. <strong>ReBelong.</strong>
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="#items" class="btn-dark-custom">
+                        Explore Items
+                    </a>
+
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'report_item' %}"
+                           class="btn-outline-custom">
+                            + Report an Item
+                        </a>
+                    {% else %}
+                        <a href="{% url 'register' %}"
+                           class="btn-outline-custom">
+                            Join ReBelong
+                        </a>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            <div class="hero-visual">
+
+                <div class="visual-circle">
+                    <span class="pin-symbol">⌖</span>
+
+                    <div class="backpack">
+                        <div class="backpack-zip"></div>
+                    </div>
+                </div>
+
+                <div class="visual-caption">
+                    EVERYTHING FINDS ITS WAY HOME
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- STATISTICS -->
+    <section class="stats-section">
+
+        <div class="container">
+            <div class="row align-items-center">
+
+                <div class="col-md-4 stat-item">
+                    <h2>{{ lost_count }}</h2>
+                    <p>Lost Items Reported</p>
+                </div>
+
+                <div class="col-md-4 stat-item">
+                    <h2>{{ found_count }}</h2>
+                    <p>Found Items Reported</p>
+                </div>
+
+                <div class="col-md-4 stat-item">
+                    <h2>∞</h2>
+                    <p>Possibilities to Reconnect</p>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- ITEMS SECTION -->
+    <section class="container items-section" id="items">
+
+        <h2 class="section-heading">Recently Reported Items</h2>
+
+        <p class="section-subtitle">
+            Explore lost and found belongings from your community.
+        </p>
+
+
+        <!-- SEARCH, FILTER AND SORT -->
+        <form method="GET" action="/" class="search-form">
+
+            <div class="row g-2 mb-3">
+
+                <div class="col-md-10">
+                    <input
+                        type="text"
+                        name="q"
+                        class="form-control search-input"
+                        placeholder="Search by item name or location..."
+                        value="{{ search_query }}"
+                    >
+                </div>
+
+                <div class="col-md-2">
+                    <button type="submit"
+                            class="search-button w-100">
+                        Search
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="row g-2 align-items-center">
+
+                <div class="col-md-3 col-6">
+                    <select name="type" class="form-select filter-select">
+
+                        <option value="">All Types</option>
+
+                        <option value="LOST"
+                            {% if selected_type == 'LOST' %}selected{% endif %}>
+                            Lost Items
+                        </option>
+
+                        <option value="FOUND"
+                            {% if selected_type == 'FOUND' %}selected{% endif %}>
+                            Found Items
+                        </option>
+
+                    </select>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <select name="category"
+                            class="form-select filter-select">
+
+                        <option value="">All Categories</option>
+
+                        {% for value, label in categories %}
+                            <option value="{{ value }}"
+                                {% if selected_category == value %}selected{% endif %}>
+                                {{ label }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <select name="sort"
+                            class="form-select filter-select"
+                            onchange="this.form.submit()">
+
+                        <option value="newest"
+                            {% if sort_by == 'newest' %}selected{% endif %}>
+                            Newest First
+                        </option>
+
+                        <option value="oldest"
+                            {% if sort_by == 'oldest' %}selected{% endif %}>
+                            Oldest First
+                        </option>
+
+                    </select>
+                </div>
+
+                <div class="col-md-3 col-6 text-md-end">
+                    <a href="/" class="clear-link">
+                        Clear All Filters ↗
+                    </a>
+                </div>
+
+            </div>
+
+        </form>
+
+
+        <!-- ITEM CARDS -->
+        <div class="row g-4">
+
+            {% for item in items %}
+
+                <div class="col-lg-4 col-md-6">
+
+                    <a href="{% url 'item_detail' item.pk %}"
+                       class="text-decoration-none text-dark">
+
+                        <div class="card item-card">
+
+                            {% if item.image %}
+
+                                <img src="{{ item.image.url }}"
+                                     alt="{{ item.title }}"
+                                     class="item-image">
+
+                            {% else %}
+
+                                <div class="no-image">
+                                    Image not available
+                                </div>
+
+                            {% endif %}
+
+                            <div class="card-body">
+
+                                <span class="item-badge">
+                                    {{ item.get_item_type_display }}
+                                </span>
+
+                                <h5>{{ item.title }}</h5>
+
+                                <p class="item-meta mb-2">
+                                    Location: {{ item.location }}
+                                </p>
+
+                                <p class="item-description">
+                                    {{ item.description|truncatewords:15 }}
+                                </p>
+
+                                <div class="item-meta">
+                                    Reported date: {{ item.date }}
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+            {% empty %}
+
+                <div class="col-12">
+                    <div class="empty-state">
+                        <h3>No Items Found</h3>
+                        <p class="mb-3">
+                            No matching items are available right now.
+                            Try changing your search or filters.
+                        </p>
+                        <a href="{% url 'home' %}" class="brand">
+    <img src="{% static 'logo.png' %}"
+         alt="ReBelong Logo"
+         class="brand-logo">
+</a>tn-dark-custom">
+                            View All Items
+                        </a>
+                    </div>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- PAGINATION -->
+        {% if page_obj.has_other_pages %}
+
+            <nav aria-label="Item pagination" class="mt-5">
+
+                <ul class="pagination justify-content-center">
+
+                    {% if page_obj.has_previous %}
+
+                        <li class="page-item">
+                            <a class="page-link"
+                               href="?q={{ search_query|urlencode }}&type={{ selected_type|urlencode }}&category={{ selected_category|urlencode }}&sort={{ sort_by|urlencode }}&page={{ page_obj.previous_page_number }}">
+                                Previous
+                            </a>
+                        </li>
+
+                    {% else %}
+
+                        <li class="page-item disabled">
+                            <span class="page-link">Previous</span>
+                        </li>
+
+                    {% endif %}
+
+                    <li class="page-item active">
+                        <span class="page-link">
+                            Page {{ page_obj.number }} of
+                            {{ page_obj.paginator.num_pages }}
+                        </span>
+                    </li>
+
+                    {% if page_obj.has_next %}
+
+                        <li class="page-item">
+                            <a class="page-link"
+                               href="?q={{ search_query|urlencode }}&type={{ selected_type|urlencode }}&category={{ selected_category|urlencode }}&sort={{ sort_by|urlencode }}&page={{ page_obj.next_page_number }}">
+                                Next
+                            </a>
+                        </li>
+
+                    {% else %}
+
+                        <li class="page-item disabled">
+                            <span class="page-link">Next</span>
+                        </li>
+
+                    {% endif %}
+
+                </ul>
+
+            </nav>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- OUR MISSION -->
+    <section class="mission-section">
+
+        <div class="container">
+
+            <h2 class="section-heading">Our Mission</h2>
+
+            <p class="section-subtitle">
+                Bringing lost and found belongings back together.
+            </p>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="mission-card">
+                        <div class="mission-icon">⌕</div>
+                        <h5>Search & Discover</h5>
+                        <p>
+                            Find reported belongings through simple
+                            search and filtering.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="mission-card">
+                        <div class="mission-icon">♡</div>
+                        <h5>Reconnect</h5>
+                        <p>
+                            Help belongings find their way back
+                            to the people who value them.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="mission-card">
+                        <div class="mission-icon">✧</div>
+                        <h5>Community Driven</h5>
+                        <p>
+                            Every report and every connection
+                            makes our community stronger.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-brand">RE BELONG</div>
+
+        <p>Everything Finds Its Way Home.</p>
+
+        <small>
+            © 2026 ReBelong. All rights reserved.
+        </small>
+
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+</body>
+</html>

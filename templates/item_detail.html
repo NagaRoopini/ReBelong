@@ -1,0 +1,575 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ item.title }} | ReBelong</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --black: #111111;
+            --ivory: #f8f4ed;
+            --cream: #eee5d9;
+            --beige: #d8c5ad;
+            --muted: #77716a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--ivory);
+            color: var(--black);
+            font-family: Arial, sans-serif;
+        }
+
+        /* HEADER */
+
+        .main-header {
+            background: var(--black);
+            padding: 17px 0;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--ivory);
+        }
+
+        .brand-mark {
+            width: 43px;
+            height: 43px;
+            border: 1px solid var(--beige);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Georgia, serif;
+            font-size: 19px;
+            letter-spacing: -2px;
+        }
+
+        .brand-logo {
+            width: 85px;
+            height: 85px;
+            object-fit: contain;
+            display: block;
+            background: #e7e4e0;
+        }
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+        }
+
+        .main-nav > a {
+            color: var(--ivory);
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .main-nav > a:hover {
+            color: var(--beige);
+        }
+
+        .profile-dropdown-btn {
+            display: flex;
+            align-items: center;
+            background: transparent;
+            border: none;
+            color: var(--ivory);
+            padding: 0;
+        }
+
+        .profile-dropdown-btn::after {
+            color: var(--ivory);
+            margin-left: 9px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--ivory);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--beige);
+            color: var(--black);
+            font-family: Georgia, serif;
+            font-size: 17px;
+        }
+
+        .dropdown-menu {
+            background: #fffdf9;
+            border: 1px solid #e3d5c4;
+            border-radius: 5px;
+            padding: 8px;
+            min-width: 165px;
+            margin-top: 12px !important;
+        }
+
+        .dropdown-item {
+            color: #171717 !important;
+            font-size: 14px;
+            padding: 10px 12px;
+        }
+
+        .dropdown-item:hover {
+            background: var(--cream);
+        }
+
+        /* MAIN CONTENT */
+
+        .page-container {
+            max-width: 1150px;
+            margin: auto;
+            padding: 65px 25px 85px;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+
+        .back-link:hover {
+            color: var(--black);
+        }
+
+        .detail-card {
+            background: #fffdf9;
+            border: 1px solid #e9e0d5;
+            padding: 38px;
+        }
+
+        .item-image {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .no-image {
+            height: 480px;
+            background: var(--cream);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #897d70;
+            font-family: Georgia, serif;
+            font-size: 16px;
+            letter-spacing: 2px;
+        }
+
+        .item-type {
+            display: inline-block;
+            background: var(--black);
+            color: white;
+            padding: 8px 13px;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .item-title {
+            font-family: Georgia, serif;
+            font-size: clamp(35px, 4vw, 47px);
+            font-weight: normal;
+            margin: 20px 0 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .item-category {
+            color: #987d60;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .section-heading {
+            font-family: Georgia, serif;
+            font-size: 22px;
+            font-weight: normal;
+            margin: 30px 0 12px;
+        }
+
+        .description {
+            color: #625d56;
+            font-size: 14px;
+            line-height: 1.9;
+            white-space: pre-line;
+        }
+
+        .info-list {
+            margin-top: 27px;
+            border-top: 1px solid #e9e0d5;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 16px 0;
+            border-bottom: 1px solid #e9e0d5;
+            font-size: 13px;
+        }
+
+        .info-label {
+            color: var(--muted);
+        }
+
+        .info-value {
+            text-align: right;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 11px;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .status-active {
+            background: #e5eee4;
+            color: #426445;
+        }
+
+        .status-returned {
+            background: #eee8df;
+            color: #75634f;
+        }
+
+        /* CONTACT */
+
+        .contact-card {
+            background: var(--cream);
+            padding: 25px;
+            margin-top: 32px;
+        }
+
+        .contact-card h3 {
+            font-family: Georgia, serif;
+            font-size: 25px;
+            font-weight: normal;
+            margin-bottom: 12px;
+        }
+
+        .contact-card p {
+            color: #625d56;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .reporter-name {
+            color: var(--black) !important;
+            margin-top: 18px;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            background: var(--black);
+            color: white;
+            text-decoration: none;
+            padding: 13px 19px;
+            font-size: 11px;
+            letter-spacing: 1px;
+            margin-top: 8px;
+            transition: .2s;
+        }
+
+        .contact-btn:hover {
+            background: #39332c;
+            color: white;
+        }
+
+        /* FOOTER */
+
+        .main-footer {
+            background: var(--black);
+            color: #c8bfb3;
+            text-align: center;
+            padding: 27px 15px;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .footer-brand {
+            font-family: Georgia, serif;
+            color: var(--ivory);
+            font-size: 19px;
+            letter-spacing: 3px;
+            margin-bottom: 7px;
+        }
+
+        @media (max-width: 700px) {
+            .brand-logo {
+                width: 65px;
+                height: 65px;
+            }
+        }
+        @media (max-width: 767px) {
+            .header-inner {
+                padding: 0 17px;
+            }
+
+            .brand-name {
+                font-size: 14px;
+                letter-spacing: 2px;
+            }
+
+            .main-nav {
+                gap: 14px;
+            }
+
+            .main-nav > a {
+                font-size: 11px;
+            }
+
+            .page-container {
+                padding: 40px 15px 60px;
+            }
+
+            .detail-card {
+                padding: 20px;
+            }
+
+            .item-image,
+            .no-image {
+                height: 300px;
+            }
+
+            .item-title {
+                font-size: 35px;
+            }
+
+            .contact-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="main-header">
+    <div class="header-inner">
+
+        <nav class="main-nav">
+
+            <a href="{% url 'home' %}">Home</a>
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'report_item' %}">Report Item</a>
+
+                <a href="{% url 'my_reports' %}">My Reports</a>
+
+                <div class="dropdown">
+
+                    <button class="profile-dropdown-btn dropdown-toggle"
+                            type="button"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false">
+
+                        {% if user.profile.image %}
+                            <img src="{{ user.profile.image.url }}"
+                                 alt="Profile"
+                                 class="user-avatar">
+                        {% else %}
+                            <span class="user-avatar">
+                                {{ user.username|first|upper }}
+                            </span>
+                        {% endif %}
+
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+
+                        <li>
+                            <a class="dropdown-item"
+                               href="{% url 'profile' %}">
+                                My Profile
+                            </a>
+                        </li>
+
+                        <li><hr class="dropdown-divider"></li>
+
+                        <li>
+                            <form method="POST" action="{% url 'logout' %}">
+                                {% csrf_token %}
+                                <button type="submit" class="dropdown-item">
+                                    Logout
+                                </button>
+                            </form>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            {% else %}
+
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}">Get Started</a>
+
+            {% endif %}
+
+        </nav>
+
+    </div>
+</header>
+
+
+<main class="page-container">
+
+    <a href="{% url 'home' %}" class="back-link">
+        ← Back to Home
+    </a>
+
+    <div class="detail-card">
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+
+                {% if item.image %}
+
+                    <img src="{{ item.image.url }}"
+                         class="item-image"
+                         alt="{{ item.title }}">
+
+                {% else %}
+
+                    <div class="no-image">
+                        NO IMAGE AVAILABLE
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                <span class="item-type">
+                    {{ item.get_item_type_display }}
+                </span>
+
+                <h1 class="item-title">
+                    {{ item.title }}
+                </h1>
+
+                <p class="item-category">
+                    {{ item.get_category_display }}
+                </p>
+
+
+                <h2 class="section-heading">
+                    About This Item
+                </h2>
+
+                <p class="description">
+                    {{ item.description }}
+                </p>
+
+
+                <div class="info-list">
+
+                    <div class="info-row">
+                        <span class="info-label">Location</span>
+                        <span class="info-value">{{ item.location }}</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Date</span>
+                        <span class="info-value">{{ item.date }}</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Status</span>
+
+                        <span class="info-value">
+                            {% if item.status == 'ACTIVE' %}
+                                <span class="status status-active">
+                                    {{ item.get_status_display }}
+                                </span>
+                            {% else %}
+                                <span class="status status-returned">
+                                    {{ item.get_status_display }}
+                                </span>
+                            {% endif %}
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="contact-card">
+
+                    <h3>Contact Item Owner</h3>
+
+                    <p>
+                        Have information about this item?
+                        Get in touch with the person who reported it.
+                    </p>
+
+                    <p class="reporter-name">
+                        <strong>Reporter:</strong>
+                        {{ item.user.username }}
+                    </p>
+
+                    <a href="mailto:{{ item.contact_email }}?subject=Regarding%20{{ item.title|urlencode }}"
+                       class="contact-btn">
+                        CONTACT OWNER VIA EMAIL →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<footer class="main-footer">
+
+    <div class="footer-brand">RE BELONG</div>
+
+    <p class="mb-0">
+        EVERY LOST THING DESERVES A WAY HOME.
+    </p>
+
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
