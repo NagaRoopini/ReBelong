@@ -1,3 +1,4 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
@@ -18,9 +19,7 @@
             --muted: #77716a;
         }
 
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
@@ -30,27 +29,18 @@
         }
 
         /* HEADER */
-
         .main-header {
             background: var(--black);
-            padding: 17px 0;
+            padding: 15px 5%;
         }
 
         .header-inner {
             max-width: 1200px;
             margin: auto;
-            padding: 0 25px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            color: var(--ivory);
+            gap: 20px;
         }
 
         .brand-logo {
@@ -60,34 +50,27 @@
             display: block;
             background: #e7e4e0;
         }
-        .brand-mark {
-            width: 43px;
-            height: 43px;
-            border: 1px solid var(--beige);
+
+        .brand {
             display: flex;
-            justify-content: center;
             align-items: center;
-            font-family: Georgia, serif;
-            font-size: 19px;
-            letter-spacing: -2px;
+            text-decoration: none;
         }
 
         .main-nav {
             display: flex;
             align-items: center;
-            gap: 27px;
+            gap: 30px;
         }
 
         .main-nav > a {
             color: var(--ivory);
             text-decoration: none;
-            font-size: 13px;
-            letter-spacing: 1px;
+            font-size: 14px;
+            letter-spacing: .5px;
         }
 
-        .main-nav > a:hover {
-            color: var(--beige);
-        }
+        .main-nav > a:hover { color: var(--beige); }
 
         .profile-dropdown-btn {
             display: flex;
@@ -133,12 +116,9 @@
             padding: 10px 12px;
         }
 
-        .dropdown-item:hover {
-            background: var(--cream);
-        }
+        .dropdown-item:hover { background: var(--cream); }
 
         /* PAGE */
-
         .page-container {
             max-width: 1200px;
             margin: auto;
@@ -164,6 +144,7 @@
             color: var(--muted);
             font-size: 15px;
             margin-bottom: 45px;
+            line-height: 1.7;
         }
 
         .report-count {
@@ -176,7 +157,6 @@
         }
 
         /* REPORT CARDS */
-
         .report-card {
             height: 100%;
             background: #fffdf9;
@@ -191,15 +171,18 @@
             box-shadow: 0 12px 30px rgba(0,0,0,.07);
         }
 
-        .card-image {
+        .card-image,
+        .image-placeholder {
             width: 100%;
             height: 225px;
+        }
+
+        .card-image {
             object-fit: cover;
             display: block;
         }
 
         .image-placeholder {
-            height: 225px;
             background: var(--cream);
             display: flex;
             justify-content: center;
@@ -210,9 +193,7 @@
             letter-spacing: 2px;
         }
 
-        .report-content {
-            padding: 25px;
-        }
+        .report-content { padding: 25px; }
 
         .item-type {
             font-size: 10px;
@@ -263,7 +244,6 @@
         }
 
         /* ACTIONS */
-
         .action-buttons {
             display: flex;
             flex-wrap: wrap;
@@ -293,9 +273,7 @@
             color: white;
         }
 
-        .action-btn.dark:hover {
-            background: #39332c;
-        }
+        .action-btn.dark:hover { background: #39332c; }
 
         .action-btn.return {
             border-color: #668268;
@@ -318,7 +296,6 @@
         }
 
         /* EMPTY STATE */
-
         .empty-state {
             text-align: center;
             padding: 75px 20px;
@@ -361,30 +338,29 @@
         }
 
         /* FOOTER */
-
         .main-footer {
             background: var(--black);
             color: #c8bfb3;
             text-align: center;
-            padding: 25px 15px;
+            padding: 30px 15px;
             font-size: 11px;
             letter-spacing: 1px;
         }
 
+        .footer-brand {
+            font-family: Georgia, serif;
+            font-size: 23px;
+            letter-spacing: 5px;
+            margin-bottom: 8px;
+            color: var(--ivory);
+        }
+
         @media (max-width: 700px) {
+            .main-header { padding: 15px 17px; }
+
             .brand-logo {
                 width: 65px;
                 height: 65px;
-            }
-        }
-        @media (max-width: 650px) {
-            .header-inner {
-                padding: 0 17px;
-            }
-
-            .brand-name {
-                font-size: 14px;
-                letter-spacing: 2px;
             }
 
             .main-nav {
@@ -392,20 +368,30 @@
             }
 
             .main-nav > a {
-                font-size: 11px;
+                font-size: 12px;
             }
 
             .page-container {
                 padding: 50px 17px 65px;
             }
 
-            .page-description {
-                margin-bottom: 32px;
+            .page-description { margin-bottom: 32px; }
+
+            .report-content { padding: 20px; }
+
+            .action-btn { padding: 8px 10px; }
+        }
+
+        @media (max-width: 430px) {
+            .header-inner {
+                align-items: flex-start;
             }
 
-            .report-content {
-                padding: 20px;
+            .main-nav {
+                gap: 10px;
             }
+
+            .main-nav > a { font-size: 11px; }
         }
     </style>
 </head>
@@ -415,60 +401,44 @@
 <header class="main-header">
     <div class="header-inner">
 
+        <a href="{% url 'home' %}" class="brand">
+            <img src="{% static 'logo.png' %}" alt="ReBelong Logo" class="brand-logo">
+        </a>
+
         <nav class="main-nav">
-
             <a href="{% url 'home' %}">Home</a>
-
             <a href="{% url 'report_item' %}">Report Item</a>
 
             <div class="dropdown">
-
                 <button class="profile-dropdown-btn dropdown-toggle"
                         type="button"
                         data-bs-toggle="dropdown"
                         aria-expanded="false">
 
                     {% if user.profile.image %}
-                        <img src="{{ user.profile.image.url }}"
-                             alt="Profile"
-                             class="user-avatar">
+                        <img src="{{ user.profile.image.url }}" alt="Profile" class="user-avatar">
                     {% else %}
-                        <span class="user-avatar">
-                            {{ user.username|first|upper }}
-                        </span>
+                        <span class="user-avatar">{{ user.username|first|upper }}</span>
                     {% endif %}
-
                 </button>
 
                 <ul class="dropdown-menu dropdown-menu-end">
-
                     <li>
-                        <a class="dropdown-item"
-                           href="{% url 'profile' %}">
-                            My Profile
-                        </a>
+                        <a class="dropdown-item" href="{% url 'profile' %}">My Profile</a>
                     </li>
-
                     <li><hr class="dropdown-divider"></li>
-
                     <li>
                         <form method="POST" action="{% url 'logout' %}">
                             {% csrf_token %}
-                            <button type="submit" class="dropdown-item">
-                                Logout
-                            </button>
+                            <button type="submit" class="dropdown-item">Logout</button>
                         </form>
                     </li>
-
                 </ul>
-
             </div>
-
         </nav>
 
     </div>
 </header>
-
 
 <main class="page-container">
 
@@ -481,19 +451,13 @@
         Manage your reported items here.
     </p>
 
-
     {% if items %}
 
-        <div class="report-count">
-            YOUR REPORTED ITEMS
-        </div>
+        <div class="report-count">YOUR REPORTED ITEMS</div>
 
         <div class="row g-4">
-
             {% for item in items %}
-
                 <div class="col-lg-4 col-md-6">
-
                     <article class="report-card">
 
                         {% if item.image %}
@@ -501,24 +465,16 @@
                                  class="card-image"
                                  alt="{{ item.title }}">
                         {% else %}
-                            <div class="image-placeholder">
-                                RE BELONG
-                            </div>
+                            <div class="image-placeholder">RE BELONG</div>
                         {% endif %}
 
                         <div class="report-content">
 
-                            <div class="item-type">
-                                {{ item.get_item_type_display }}
-                            </div>
+                            <div class="item-type">{{ item.get_item_type_display }}</div>
 
-                            <h2 class="item-title">
-                                {{ item.title }}
-                            </h2>
+                            <h2 class="item-title">{{ item.title }}</h2>
 
-                            <p class="item-category">
-                                {{ item.get_category_display }}
-                            </p>
+                            <p class="item-category">{{ item.get_category_display }}</p>
 
                             <p class="item-location">
                                 <strong>Location:</strong> {{ item.location }}
@@ -549,75 +505,54 @@
                                 </a>
 
                                 {% if item.status == 'ACTIVE' %}
-
                                     <form method="POST"
                                           action="{% url 'mark_as_returned' item.pk %}"
                                           onsubmit="return confirm('Mark this item as returned?');">
-
                                         {% csrf_token %}
-
-                                        <button type="submit"
-                                                class="action-btn return">
+                                        <button type="submit" class="action-btn return">
                                             Mark as Returned
                                         </button>
-
                                     </form>
-
                                 {% endif %}
 
                                 <form method="POST"
                                       action="{% url 'delete_report' item.pk %}"
                                       onsubmit="return confirm('Are you sure you want to delete this report?');">
-
                                     {% csrf_token %}
-
-                                    <button type="submit"
-                                            class="action-btn delete">
+                                    <button type="submit" class="action-btn delete">
                                         Delete Report
                                     </button>
-
                                 </form>
 
                             </div>
-
                         </div>
-
                     </article>
-
                 </div>
-
             {% endfor %}
-
         </div>
 
     {% else %}
 
         <div class="empty-state">
-
             <div class="empty-icon">RB</div>
-
             <h3>No Reports Yet</h3>
-
             <p>
                 You haven't reported any lost or found items yet.
                 Start by creating your first report.
             </p>
-
             <a href="{% url 'report_item' %}" class="empty-btn">
                 + REPORT AN ITEM
             </a>
-
         </div>
 
     {% endif %}
 
 </main>
 
-
 <footer class="main-footer">
-    RE BELONG — EVERY LOST THING DESERVES A WAY HOME.
+    <div class="footer-brand">RE BELONG</div>
+    <p class="mb-0">EVERY LOST THING DESERVES A WAY HOME.</p>
 </footer>
-
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 

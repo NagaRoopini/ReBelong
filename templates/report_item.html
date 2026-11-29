@@ -1,10 +1,10 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Report an Item | ReBelong</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
@@ -19,9 +19,7 @@
             --muted: #77716a;
         }
 
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
@@ -31,7 +29,6 @@
         }
 
         /* HEADER */
-
         .main-header {
             background: var(--black);
             padding: 15px 5%;
@@ -48,61 +45,52 @@
         .brand {
             display: flex;
             align-items: center;
-            gap: 18px;
-            color: var(--ivory);
             text-decoration: none;
         }
 
-        .brand:hover {
-            color: white;
-        }
-
-        .brand-symbol {
-            font-size: 43px;
-            line-height: 1;
-            letter-spacing: -8px;
-            padding-right: 12px;
-            border-right: 2px solid var(--beige);
-            font-weight: bold;
-        }
-
-        .brand-name {
-            font-size: 23px;
-            letter-spacing: 9px;
-            white-space: nowrap;
+        .brand-logo {
+            width: 85px;
+            height: 85px;
+            object-fit: contain;
+            display: block;
+            background: #e7e4e0;
         }
 
         .main-nav {
             display: flex;
             align-items: center;
-            gap: 32px;
+            gap: 30px;
         }
 
-        .main-nav > a {
+        .main-nav > a,
+        .main-nav button {
             color: var(--ivory);
             text-decoration: none;
-            font-size: 16px;
+            font-size: 15px;
+            background: none;
+            border: none;
             transition: .25s;
         }
 
-        .main-nav > a:hover {
+        .main-nav > a:hover,
+        .main-nav button:hover {
             color: var(--beige);
         }
 
         .nav-report {
-            border: 1px solid var(--beige);
+            border: 1px solid var(--beige) !important;
             padding: 10px 17px;
             border-radius: 3px;
         }
 
         .nav-report:hover {
-            background: var(--ivory);
+            background: var(--ivory) !important;
             color: var(--black) !important;
         }
 
         .user-avatar {
-            width: 42px;
-            height: 42px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
             object-fit: cover;
             background: var(--cream);
@@ -119,12 +107,13 @@
             align-items: center;
             background: transparent;
             border: none;
+            color: var(--ivory);
             padding: 0;
         }
 
         .profile-dropdown-btn::after {
-            margin-left: 9px;
             color: var(--ivory);
+            margin-left: 9px;
         }
 
         .dropdown-menu {
@@ -139,13 +128,11 @@
         .dropdown-item {
             color: #171717 !important;
             font-family: Arial, sans-serif;
-            font-size: 14px;
+            font-size: 14px !important;
             padding: 10px 12px;
         }
 
-        .dropdown-item:hover {
-            background: var(--cream);
-        }
+        .dropdown-item:hover { background: var(--cream); }
 
         .mobile-menu {
             display: none;
@@ -157,7 +144,6 @@
         }
 
         /* PAGE INTRO */
-
         .page-intro {
             padding: 65px 20px 35px;
             text-align: center;
@@ -185,7 +171,6 @@
         }
 
         /* FORM CARD */
-
         .report-card {
             background: #fffdf9;
             max-width: 760px;
@@ -240,9 +225,7 @@
             resize: vertical;
         }
 
-        input[type="file"].form-control {
-            padding: 10px;
-        }
+        input[type="file"].form-control { padding: 10px; }
 
         input[type="file"]::file-selector-button {
             background: var(--cream);
@@ -301,7 +284,6 @@
         }
 
         /* FOOTER */
-
         footer {
             background: var(--black);
             color: var(--ivory);
@@ -315,53 +297,44 @@
             margin-bottom: 8px;
         }
 
-        footer p {
-            color: #c9bba9;
-        }
+        footer p { color: #c9bba9; }
+        footer small { color: #a69a8c; font-family: Arial, sans-serif; }
 
-        footer small {
-            color: #a69a8c;
-            font-family: Arial, sans-serif;
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .main-nav { gap: 15px; }
         }
 
         @media (max-width: 700px) {
-            .main-header {
-                padding: 15px 5%;
-            }
+            .main-header { padding: 15px 5%; }
 
-            .brand-symbol {
-                font-size: 34px;
-            }
+            .header-inner { flex-wrap: wrap; }
 
             .brand-logo {
                 width: 65px;
                 height: 65px;
             }
 
-            .mobile-menu {
-                display: block;
-            }
-
-            .header-inner {
-                flex-wrap: wrap;
-            }
+            .mobile-menu { display: block; }
 
             .main-nav {
                 display: none;
                 width: 100%;
                 flex-direction: column;
-                align-items: flex-start;
-                gap: 17px;
+                align-items: stretch;
+                gap: 15px;
                 padding: 18px 0 5px;
             }
 
-            .main-nav.show {
-                display: flex;
+            .main-nav.show { display: flex; }
+
+            .main-nav > a,
+            .main-nav button {
+                text-align: left;
+                padding: 7px 0;
             }
 
-            .page-intro {
-                padding: 45px 20px 25px;
-            }
+            .page-intro { padding: 45px 20px 25px; }
 
             .report-card {
                 margin: 10px 15px 50px;
@@ -373,180 +346,120 @@
 
 <body>
 
-    <!-- HEADER -->
-    <header class="main-header">
-        <div class="header-inner">
+<header class="main-header">
+    <div class="header-inner">
 
-           <a href="/" class="brand">
-                <span class="brand-symbol">RB</span>
-                <span class="brand-name">RE BELONG</span>
-            </a>
-                <span class="brand-symbol">RB</span>
-                <span class="brand-name">RE BELONG</span>
-            </a>
+        <a href="{% url 'home' %}" class="brand">
+            <img src="{% static 'logo.png' %}" alt="ReBelong Logo" class="brand-logo">
+        </a>
 
-            <button class="mobile-menu" type="button"
-                    onclick="document.getElementById('mainNav').classList.toggle('show')">
-                ☰
-            </button>
+        <button class="mobile-menu" type="button"
+                onclick="document.getElementById('mainNav').classList.toggle('show')"
+                aria-label="Toggle navigation">
+            ☰
+        </button>
 
-            <nav class="main-nav" id="mainNav">
+        <nav class="main-nav" id="mainNav">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'my_reports' %}">My Reports</a>
+            <a href="{% url 'report_item' %}" class="nav-report">Report Item</a>
 
-                <a href="/">Home</a>
+            <div class="dropdown">
+                <button class="profile-dropdown-btn dropdown-toggle"
+                        type="button"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false">
 
-                <a href="{% url 'my_reports' %}">
-                    My Reports
-                </a>
-
-                <a href="{% url 'report_item' %}" class="nav-report">
-                    Report Item
-                </a>
-
-                <div class="dropdown">
-
-                    <button class="profile-dropdown-btn dropdown-toggle"
-                            type="button"
-                            data-bs-toggle="dropdown"
-                            aria-expanded="false">
-
-                        {% if user.profile.image %}
-                            <img src="{{ user.profile.image.url }}"
-                                 alt="Profile"
-                                 class="user-avatar">
-                        {% else %}
-                            <span class="user-avatar">
-                                {{ user.username|first|upper }}
-                            </span>
-                        {% endif %}
-
-                    </button>
-
-                    <ul class="dropdown-menu dropdown-menu-end">
-
-                        <li>
-                            <a class="dropdown-item"
-                               href="{% url 'profile' %}">
-                                My Profile
-                            </a>
-                        </li>
-
-                        <li><hr class="dropdown-divider"></li>
-
-                        <li>
-                            <form method="POST" action="{% url 'logout' %}">
-                                {% csrf_token %}
-                                <button type="submit" class="dropdown-item">
-                                    Logout
-                                </button>
-                            </form>
-                        </li>
-
-                    </ul>
-
-                </div>
-
-            </nav>
-
-        </div>
-    </header>
-
-
-    <!-- PAGE HEADING -->
-    <section class="page-intro">
-
-        <div class="eyebrow">Give It A Way Back Home</div>
-
-        <h1>Report an Item</h1>
-
-        <p>
-            Every detail matters. Help someone reconnect with what they lost.
-        </p>
-
-    </section>
-
-
-    <!-- REPORT FORM -->
-    <div class="container">
-
-        <div class="report-card">
-
-            <h3 class="form-section-title">
-                Item Information
-            </h3>
-
-            <p class="form-section-description">
-                Please provide accurate details about the lost or found item.
-            </p>
-
-            <form method="POST" enctype="multipart/form-data">
-
-                {% csrf_token %}
-
-                {% for field in form %}
-
-                    <div class="mb-4">
-
-                        <label class="form-label">
-                            {{ field.label }}
-                        </label>
-
-                        {{ field }}
-
-                        {% if field.help_text %}
-                            <small class="field-help">
-                                {{ field.help_text }}
-                            </small>
-                        {% endif %}
-
-                        {% for error in field.errors %}
-                            <div class="text-danger">
-                                {{ error }}
-                            </div>
-                        {% endfor %}
-
-                    </div>
-
-                {% endfor %}
-
-                {% if form.non_field_errors %}
-                    <div class="alert alert-danger">
-                        {{ form.non_field_errors }}
-                    </div>
-                {% endif %}
-
-                <button type="submit" class="submit-btn">
-                    SUBMIT REPORT →
+                    {% if user.profile.image %}
+                        <img src="{{ user.profile.image.url }}" alt="Profile" class="user-avatar">
+                    {% else %}
+                        <span class="user-avatar">{{ user.username|first|upper }}</span>
+                    {% endif %}
                 </button>
 
-            </form>
-
-            <div class="text-center">
-                <a href="{% url 'home' %}" class="brand">
-    <img src="{% static 'logo.png' %}"
-         alt="ReBelong Logo"
-         class="brand-logo">
-</a>ack-link">
-                    ← Back to Home
-                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li>
+                        <a class="dropdown-item" href="{% url 'profile' %}">My Profile</a>
+                    </li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li>
+                        <form method="POST" action="{% url 'logout' %}">
+                            {% csrf_token %}
+                            <button type="submit" class="dropdown-item">Logout</button>
+                        </form>
+                    </li>
+                </ul>
             </div>
+        </nav>
 
+    </div>
+</header>
+
+<section class="page-intro">
+    <div class="eyebrow">Give It A Way Back Home</div>
+    <h1>Report an Item</h1>
+    <p>Every detail matters. Help someone reconnect with what they lost.</p>
+</section>
+
+<div class="container">
+    <div class="report-card">
+
+        <h3 class="form-section-title">Item Information</h3>
+
+        <p class="form-section-description">
+            Please provide accurate details about the lost or found item.
+        </p>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="mb-4">
+
+                    <label class="form-label" for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small class="field-help">{{ field.help_text }}</small>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <div class="text-danger">{{ error }}</div>
+                    {% endfor %}
+
+                </div>
+            {% endfor %}
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <button type="submit" class="submit-btn">
+                SUBMIT REPORT →
+            </button>
+        </form>
+
+        <div class="text-center">
+            <a href="{% url 'home' %}" class="back-link">
+                ← Back to Home
+            </a>
         </div>
 
     </div>
+</div>
 
+<footer>
+    <div class="footer-brand">RE BELONG</div>
+    <p>Everything Finds Its Way Home.</p>
+    <small>© 2026 ReBelong. All rights reserved.</small>
+</footer>
 
-    <!-- FOOTER -->
-    <footer>
-
-        <div class="footer-brand">RE BELONG</div>
-
-        <p>Everything Finds Its Way Home.</p>
-
-        <small>© 2026 ReBelong. All rights reserved.</small>
-
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

@@ -1,9 +1,14 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReBelong | Lost & Found</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
 
     <style>
         :root {
@@ -14,9 +19,7 @@
             --muted: #77716a;
         }
 
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
@@ -26,7 +29,6 @@
         }
 
         /* HEADER */
-
         .main-header {
             background: var(--black);
             padding: 15px 5%;
@@ -43,28 +45,7 @@
         .brand {
             display: flex;
             align-items: center;
-            gap: 18px;
-            color: var(--ivory);
             text-decoration: none;
-        }
-
-        .brand:hover {
-            color: white;
-        }
-
-        .brand-symbol {
-            font-size: 43px;
-            line-height: 1;
-            letter-spacing: -8px;
-            padding-right: 12px;
-            border-right: 2px solid var(--beige);
-            font-weight: bold;
-        }
-
-        .brand-name {
-            font-size: 23px;
-            letter-spacing: 9px;
-            white-space: nowrap;
         }
 
         .brand-logo {
@@ -78,20 +59,20 @@
         .main-nav {
             display: flex;
             align-items: center;
-            gap: 34px;
+            gap: 30px;
         }
 
-        .main-nav a,
+        .main-nav > a,
         .main-nav button {
             color: var(--ivory);
             text-decoration: none;
-            font-size: 16px;
+            font-size: 15px;
             background: none;
             border: none;
             transition: .25s;
         }
 
-        .main-nav a:hover,
+        .main-nav > a:hover,
         .main-nav button:hover {
             color: var(--beige);
         }
@@ -107,18 +88,9 @@
             color: var(--black) !important;
         }
 
-        .user-area {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: var(--ivory);
-            font-family: Arial, sans-serif;
-            font-size: 13px;
-        }
-
         .user-avatar {
-            width: 38px;
-            height: 38px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
             object-fit: cover;
             background: var(--cream);
@@ -127,6 +99,41 @@
             align-items: center;
             justify-content: center;
             font-weight: bold;
+            border: 2px solid var(--ivory);
+        }
+
+        .profile-dropdown-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            border: none;
+            color: var(--ivory);
+            padding: 0;
+        }
+
+        .profile-dropdown-btn::after {
+            color: var(--ivory);
+        }
+
+        .dropdown-menu {
+            background: #fffdf9;
+            border: 1px solid #e3d5c4;
+            border-radius: 5px;
+            padding: 8px;
+            min-width: 165px;
+            margin-top: 12px !important;
+        }
+
+        .dropdown-item {
+            color: #171717 !important;
+            font-family: Arial, sans-serif;
+            font-size: 14px !important;
+            padding: 10px 12px;
+        }
+
+        .dropdown-item:hover {
+            background: var(--cream);
         }
 
         .mobile-menu {
@@ -139,7 +146,6 @@
         }
 
         /* MESSAGES */
-
         .messages-area {
             max-width: 1200px;
             margin: 18px auto;
@@ -148,7 +154,6 @@
         }
 
         /* HERO */
-
         .hero {
             padding: 75px 6%;
             min-height: 500px;
@@ -195,15 +200,19 @@
             gap: 13px;
         }
 
-        .btn-dark-custom {
+        .btn-dark-custom,
+        .btn-outline-custom {
             display: inline-block;
-            background: var(--black);
-            color: white;
             padding: 14px 28px;
             text-decoration: none;
-            border: 1px solid var(--black);
             border-radius: 3px;
             transition: .25s;
+        }
+
+        .btn-dark-custom {
+            background: var(--black);
+            color: white;
+            border: 1px solid var(--black);
         }
 
         .btn-dark-custom:hover {
@@ -212,14 +221,9 @@
         }
 
         .btn-outline-custom {
-            display: inline-block;
             background: transparent;
             color: var(--black);
-            padding: 14px 28px;
-            text-decoration: none;
             border: 1px solid #b9a68f;
-            border-radius: 3px;
-            transition: .25s;
         }
 
         .btn-outline-custom:hover {
@@ -228,7 +232,6 @@
         }
 
         /* HERO VISUAL */
-
         .hero-visual {
             min-height: 360px;
             border-radius: 50%;
@@ -259,7 +262,7 @@
             box-shadow: 15px 18px 25px #8d7d6a55;
         }
 
-        .backpack:before {
+        .backpack::before {
             content: "";
             position: absolute;
             width: 65px;
@@ -271,7 +274,7 @@
             left: 45px;
         }
 
-        .backpack:after {
+        .backpack::after {
             content: "";
             position: absolute;
             width: 105px;
@@ -313,7 +316,6 @@
         }
 
         /* STATISTICS */
-
         .stats-section {
             background: #f0e8dd;
             padding: 28px 6%;
@@ -327,9 +329,7 @@
             border-right: 1px solid #cbb9a3;
         }
 
-        .stat-item:last-child {
-            border-right: none;
-        }
+        .stat-item:last-child { border-right: none; }
 
         .stat-item h2 {
             font-size: 37px;
@@ -344,8 +344,7 @@
             font-size: 14px;
         }
 
-        /* SECTION HEADINGS */
-
+        /* SECTIONS */
         .section-heading {
             font-size: clamp(30px, 4vw, 43px);
             font-weight: bold;
@@ -360,13 +359,12 @@
             margin-bottom: 35px;
         }
 
-        /* SEARCH AND FILTER */
-
         .items-section {
             padding-top: 65px;
             padding-bottom: 55px;
         }
 
+        /* SEARCH */
         .search-form {
             max-width: 1050px;
             margin: 0 auto 45px;
@@ -396,9 +394,7 @@
             border-radius: 4px;
         }
 
-        .search-button:hover {
-            background: #39332d;
-        }
+        .search-button:hover { background: #39332d; }
 
         .filter-select {
             min-height: 45px;
@@ -422,7 +418,6 @@
         }
 
         /* ITEM CARDS */
-
         .item-card {
             background: #fffdf9;
             border: 1px solid #eee4d8;
@@ -437,14 +432,15 @@
             box-shadow: 0 12px 28px #30271914;
         }
 
-        .item-image {
-            height: 220px;
-            width: 100%;
-            object-fit: cover;
-        }
-
+        .item-image,
         .no-image {
             height: 220px;
+            width: 100%;
+        }
+
+        .item-image { object-fit: cover; }
+
+        .no-image {
             background: #eee5d9;
             display: flex;
             align-items: center;
@@ -453,9 +449,7 @@
             font-family: Arial, sans-serif;
         }
 
-        .item-card .card-body {
-            padding: 23px;
-        }
+        .item-card .card-body { padding: 23px; }
 
         .item-badge {
             display: inline-block;
@@ -497,10 +491,7 @@
         }
 
         /* PAGINATION */
-
-        .pagination {
-            gap: 8px;
-        }
+        .pagination { gap: 8px; }
 
         .page-link {
             color: var(--black);
@@ -518,7 +509,6 @@
         }
 
         /* MISSION */
-
         .mission-section {
             padding: 65px 6%;
             background: #f0e8dd;
@@ -552,7 +542,6 @@
         }
 
         /* FOOTER */
-
         footer {
             background: var(--black);
             color: var(--ivory);
@@ -566,63 +555,27 @@
             margin-bottom: 8px;
         }
 
-        footer p {
-            color: #c9bba9;
-        }
-
-        footer small {
-            color: #a69a8c;
-            font-family: Arial, sans-serif;
-        }
+        footer p { color: #c9bba9; }
+        footer small { color: #a69a8c; font-family: Arial, sans-serif; }
 
         /* RESPONSIVE */
-
         @media (max-width: 900px) {
-            .brand-name {
-                font-size: 17px;
-                letter-spacing: 5px;
-            }
-
-            .main-nav {
-                gap: 15px;
-            }
-
-            .hero {
-                padding: 55px 5%;
-            }
-
-            .hero-visual {
-                min-height: 300px;
-            }
+            .main-nav { gap: 15px; }
+            .hero { padding: 55px 5%; }
+            .hero-visual { min-height: 300px; }
         }
 
         @media (max-width: 700px) {
+            .main-header { padding: 15px 5%; }
+
+            .header-inner { flex-wrap: wrap; }
+
             .brand-logo {
                 width: 65px;
                 height: 65px;
             }
-        }
-        @media (max-width: 700px) {
-            .main-header {
-                padding: 15px 5%;
-            }
 
-            .header-inner {
-                flex-wrap: wrap;
-            }
-
-            .brand-symbol {
-                font-size: 34px;
-            }
-
-            .brand-name {
-                font-size: 15px;
-                letter-spacing: 4px;
-            }
-
-            .mobile-menu {
-                display: block;
-            }
+            .mobile-menu { display: block; }
 
             .main-nav {
                 display: none;
@@ -633,11 +586,9 @@
                 padding: 18px 0 5px;
             }
 
-            .main-nav.show {
-                display: flex;
-            }
+            .main-nav.show { display: flex; }
 
-            .main-nav a,
+            .main-nav > a,
             .main-nav button {
                 text-align: left;
                 padding: 7px 0;
@@ -648,30 +599,20 @@
                 text-align: center;
             }
 
-            .hero-content {
-                grid-template-columns: 1fr;
-            }
+            .hero-content { grid-template-columns: 1fr; }
 
-            .hero h1 {
-                font-size: 46px;
-            }
+            .hero h1 { font-size: 46px; }
 
-            .hero-actions {
-                justify-content: center;
-            }
+            .hero-actions { justify-content: center; }
 
-            .hero-visual {
-                min-height: 290px;
-            }
+            .hero-visual { min-height: 290px; }
 
             .visual-circle {
                 width: 230px;
                 height: 230px;
             }
 
-            .backpack {
-                transform: scale(.8);
-            }
+            .backpack { transform: scale(.8); }
 
             .stat-item {
                 border-right: none;
@@ -679,559 +620,288 @@
                 padding: 18px;
             }
 
-            .stat-item:last-child {
-                border-bottom: none;
-            }
+            .stat-item:last-child { border-bottom: none; }
 
-            .items-section {
-                padding: 45px 18px;
-            }
+            .items-section { padding: 45px 18px; }
 
-            .mission-section {
-                padding: 45px 20px;
-            }
-
-            .profile-dropdown-btn {
-                display: flex;
-                align-items: center;
-                gap: 10px;
-                background: transparent;
-                border: none;
-                color: var(--ivory);
-                padding: 0;
-            }
-
-            .profile-dropdown-btn::after {
-                color: var(--ivory);
-            }
-
-            .profile-dropdown-btn .user-avatar {
-                border: 2px solid var(--ivory);
-                width: 42px;
-                height: 42px;
-            }
-
-            .dropdown-menu {
-                background: #fffdf9;
-                border: 1px solid #e3d5c4;
-                border-radius: 5px;
-                padding: 8px;
-                min-width: 165px;
-                margin-top: 12px !important;
-            }
-
-            .dropdown-item {
-                color: #171717 !important;
-                font-family: Arial, sans-serif;
-                font-size: 14px !important;
-                padding: 10px 12px;
-            }
-
-            .dropdown-item:hover {
-                background: #eee5d9;
-                color: #111 !important;
-            }
-
+            .mission-section { padding: 45px 20px; }
         }
     </style>
 </head>
 
 <body>
 
-    <!-- HEADER -->
-    <header class="main-header">
-        <div class="header-inner">
+<header class="main-header">
+    <div class="header-inner">
 
-            <a href="{% url 'home' %}" class="brand">
-                <img src="{% static 'logo.png' %}"
-                    alt="ReBelong Logo"
-                    class="brand-logo">
-            </a>
+        <a href="{% url 'home' %}" class="brand">
+            <img src="{% static 'logo.png' %}" alt="ReBelong Logo" class="brand-logo">
+        </a>
 
-            <button class="mobile-menu" type="button"
-                    onclick="document.getElementById('mainNav').classList.toggle('show')"
-                    aria-label="Toggle navigation">
-                ☰
-            </button>
+        <button class="mobile-menu" type="button"
+                onclick="document.getElementById('mainNav').classList.toggle('show')"
+                aria-label="Toggle navigation">
+            ☰
+        </button>
 
-            <nav class="main-nav" id="mainNav">
+        <nav class="main-nav" id="mainNav">
+            <a href="{% url 'home' %}">Home</a>
 
-                <a href="/">Home</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'report_item' %}">Report Item</a>
+                <a href="{% url 'my_reports' %}">My Reports</a>
+
+                <div class="dropdown">
+                    <button class="profile-dropdown-btn dropdown-toggle"
+                            type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+
+                        {% if user.profile.image %}
+                            <img src="{{ user.profile.image.url }}" alt="Profile" class="user-avatar">
+                        {% else %}
+                            <span class="user-avatar">{{ user.username|first|upper }}</span>
+                        {% endif %}
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li>
+                            <a class="dropdown-item" href="{% url 'profile' %}">My Profile</a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <form method="POST" action="{% url 'logout' %}">
+                                {% csrf_token %}
+                                <button type="submit" class="dropdown-item">Logout</button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}" class="nav-report">Get Started</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+
+{% if messages %}
+    <div class="messages-area">
+        {% for message in messages %}
+            <div class="alert alert-info alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+<section class="hero">
+    <div class="hero-content">
+        <div>
+            <h1>Lost Something?<br>Found Something?</h1>
+            <p class="hero-subtitle">Report it. Find it. <strong>ReBelong.</strong></p>
+
+            <div class="hero-actions">
+                <a href="#items" class="btn-dark-custom">Explore Items</a>
 
                 {% if user.is_authenticated %}
-
-                    <a href="{% url 'report_item' %}">
-                        Report Item
-                    </a>
-
-                    <a href="{% url 'my_reports' %}">
-                        My Reports
-                    </a>
-
-                    <div class="dropdown">
-
-                        <button class="profile-dropdown-btn dropdown-toggle"
-                                type="button"
-                                data-bs-toggle="dropdown"
-                                aria-expanded="false">
-
-                            {% if user.profile.image %}
-                                <img src="{{ user.profile.image.url }}"
-                                    alt="Profile"
-                                    class="user-avatar">
-                            {% else %}
-                                <span class="user-avatar">
-                                    {{ user.username|first|upper }}
-                                </span>
-                            {% endif %}
-
-                        </button>
-
-                        <ul class="dropdown-menu dropdown-menu-end">
-
-                            <li>
-                                <a class="dropdown-item"
-                                href="{% url 'profile' %}">
-                                    My Profile
-                                </a>
-                            </li>
-
-                            <li><hr class="dropdown-divider"></li>
-
-                            <li>
-                                <form method="POST" action="{% url 'logout' %}">
-                                    {% csrf_token %}
-                                    <button type="submit"
-                                            class="dropdown-item">
-                                        Logout
-                                    </button>
-                                </form>
-                            </li>
-
-                        </ul>
-
-                    </div>
-
+                    <a href="{% url 'report_item' %}" class="btn-outline-custom">+ Report an Item</a>
                 {% else %}
+                    <a href="{% url 'register' %}" class="btn-outline-custom">Join ReBelong</a>
+                {% endif %}
+            </div>
+        </div>
 
-                    <a href="{% url 'login' %}">Login</a>
+        <div class="hero-visual">
+            <div class="visual-circle">
+                <span class="pin-symbol">⌖</span>
+                <div class="backpack">
+                    <div class="backpack-zip"></div>
+                </div>
+            </div>
+            <div class="visual-caption">EVERYTHING FINDS ITS WAY HOME</div>
+        </div>
+    </div>
+</section>
 
-                    <a href="{% url 'register' %}" class="nav-report">
-                        Get Started
-                    </a>
+<section class="stats-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-4 stat-item">
+                <h2>{{ lost_count }}</h2>
+                <p>Lost Items Reported</p>
+            </div>
+            <div class="col-md-4 stat-item">
+                <h2>{{ found_count }}</h2>
+                <p>Found Items Reported</p>
+            </div>
+            <div class="col-md-4 stat-item">
+                <h2>∞</h2>
+                <p>Possibilities to Reconnect</p>
+            </div>
+        </div>
+    </div>
+</section>
 
+<section class="container items-section" id="items">
+    <h2 class="section-heading">Recently Reported Items</h2>
+    <p class="section-subtitle">Explore lost and found belongings from your community.</p>
+
+    <form method="GET" action="{% url 'home' %}" class="search-form">
+        <div class="row g-2 mb-3">
+            <div class="col-md-10">
+                <input type="text" name="q" class="form-control search-input"
+                       placeholder="Search by item name or location..."
+                       value="{{ search_query }}">
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="search-button w-100">Search</button>
+            </div>
+        </div>
+
+        <div class="row g-2 align-items-center">
+            <div class="col-md-3 col-6">
+                <select name="type" class="form-select filter-select">
+                    <option value="">All Types</option>
+                    <option value="LOST" {% if selected_type == 'LOST' %}selected{% endif %}>Lost Items</option>
+                    <option value="FOUND" {% if selected_type == 'FOUND' %}selected{% endif %}>Found Items</option>
+                </select>
+            </div>
+
+            <div class="col-md-3 col-6">
+                <select name="category" class="form-select filter-select">
+                    <option value="">All Categories</option>
+                    {% for value, label in categories %}
+                        <option value="{{ value }}" {% if selected_category == value %}selected{% endif %}>
+                            {{ label }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-3 col-6">
+                <select name="sort" class="form-select filter-select"
+                        onchange="this.form.submit()">
+                    <option value="newest" {% if sort_by == 'newest' %}selected{% endif %}>Newest First</option>
+                    <option value="oldest" {% if sort_by == 'oldest' %}selected{% endif %}>Oldest First</option>
+                </select>
+            </div>
+
+            <div class="col-md-3 col-6 text-md-end">
+                <a href="{% url 'home' %}" class="clear-link">Clear All Filters ↗</a>
+            </div>
+        </div>
+    </form>
+
+    <div class="row g-4">
+        {% for item in items %}
+            <div class="col-lg-4 col-md-6">
+                <a href="{% url 'item_detail' item.pk %}" class="text-decoration-none text-dark">
+                    <div class="card item-card">
+                        {% if item.image %}
+                            <img src="{{ item.image.url }}" alt="{{ item.title }}" class="item-image">
+                        {% else %}
+                            <div class="no-image">Image not available</div>
+                        {% endif %}
+
+                        <div class="card-body">
+                            <span class="item-badge">{{ item.get_item_type_display }}</span>
+                            <h5>{{ item.title }}</h5>
+                            <p class="item-meta mb-2">Location: {{ item.location }}</p>
+                            <p class="item-description">{{ item.description|truncatewords:15 }}</p>
+                            <div class="item-meta">Reported date: {{ item.date }}</div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="empty-state">
+                    <h3>No Items Found</h3>
+                    <p class="mb-3">
+                        No matching items are available right now.
+                        Try changing your search or filters.
+                    </p>
+                    <a href="{% url 'home' %}" class="btn-dark-custom">View All Items</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    {% if page_obj.has_other_pages %}
+        <nav aria-label="Item pagination" class="mt-5">
+            <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link"
+                           href="?q={{ search_query|urlencode }}&type={{ selected_type|urlencode }}&category={{ selected_category|urlencode }}&sort={{ sort_by|urlencode }}&page={{ page_obj.previous_page_number }}">
+                            Previous
+                        </a>
+                    </li>
+                {% else %}
+                    <li class="page-item disabled"><span class="page-link">Previous</span></li>
                 {% endif %}
 
-            </nav>
+                <li class="page-item active">
+                    <span class="page-link">
+                        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                    </span>
+                </li>
 
-        </div>
-    </header>
-
-
-    <!-- MESSAGES -->
-    {% if messages %}
-        <div class="messages-area">
-            {% for message in messages %}
-                <div class="alert alert-info alert-dismissible fade show"
-                     role="alert">
-                    {{ message }}
-                    <button type="button" class="btn-close"
-                            data-bs-dismiss="alert"></button>
-                </div>
-            {% endfor %}
-        </div>
-    {% endif %}
-
-
-    <!-- HERO SECTION -->
-    <section class="hero">
-
-        <div class="hero-content">
-
-            <div>
-
-                <h1>
-                    Lost Something?<br>
-                    Found Something?
-                </h1>
-
-                <p class="hero-subtitle">
-                    Report it. Find it. <strong>ReBelong.</strong>
-                </p>
-
-                <div class="hero-actions">
-
-                    <a href="#items" class="btn-dark-custom">
-                        Explore Items
-                    </a>
-
-                    {% if user.is_authenticated %}
-                        <a href="{% url 'report_item' %}"
-                           class="btn-outline-custom">
-                            + Report an Item
+                {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link"
+                           href="?q={{ search_query|urlencode }}&type={{ selected_type|urlencode }}&category={{ selected_category|urlencode }}&sort={{ sort_by|urlencode }}&page={{ page_obj.next_page_number }}">
+                            Next
                         </a>
-                    {% else %}
-                        <a href="{% url 'register' %}"
-                           class="btn-outline-custom">
-                            Join ReBelong
-                        </a>
-                    {% endif %}
-
-                </div>
-
-            </div>
-
-            <div class="hero-visual">
-
-                <div class="visual-circle">
-                    <span class="pin-symbol">⌖</span>
-
-                    <div class="backpack">
-                        <div class="backpack-zip"></div>
-                    </div>
-                </div>
-
-                <div class="visual-caption">
-                    EVERYTHING FINDS ITS WAY HOME
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- STATISTICS -->
-    <section class="stats-section">
-
-        <div class="container">
-            <div class="row align-items-center">
-
-                <div class="col-md-4 stat-item">
-                    <h2>{{ lost_count }}</h2>
-                    <p>Lost Items Reported</p>
-                </div>
-
-                <div class="col-md-4 stat-item">
-                    <h2>{{ found_count }}</h2>
-                    <p>Found Items Reported</p>
-                </div>
-
-                <div class="col-md-4 stat-item">
-                    <h2>∞</h2>
-                    <p>Possibilities to Reconnect</p>
-                </div>
-
-            </div>
-        </div>
-
-    </section>
-
-
-    <!-- ITEMS SECTION -->
-    <section class="container items-section" id="items">
-
-        <h2 class="section-heading">Recently Reported Items</h2>
-
-        <p class="section-subtitle">
-            Explore lost and found belongings from your community.
-        </p>
-
-
-        <!-- SEARCH, FILTER AND SORT -->
-        <form method="GET" action="/" class="search-form">
-
-            <div class="row g-2 mb-3">
-
-                <div class="col-md-10">
-                    <input
-                        type="text"
-                        name="q"
-                        class="form-control search-input"
-                        placeholder="Search by item name or location..."
-                        value="{{ search_query }}"
-                    >
-                </div>
-
-                <div class="col-md-2">
-                    <button type="submit"
-                            class="search-button w-100">
-                        Search
-                    </button>
-                </div>
-
-            </div>
-
-            <div class="row g-2 align-items-center">
-
-                <div class="col-md-3 col-6">
-                    <select name="type" class="form-select filter-select">
-
-                        <option value="">All Types</option>
-
-                        <option value="LOST"
-                            {% if selected_type == 'LOST' %}selected{% endif %}>
-                            Lost Items
-                        </option>
-
-                        <option value="FOUND"
-                            {% if selected_type == 'FOUND' %}selected{% endif %}>
-                            Found Items
-                        </option>
-
-                    </select>
-                </div>
-
-                <div class="col-md-3 col-6">
-                    <select name="category"
-                            class="form-select filter-select">
-
-                        <option value="">All Categories</option>
-
-                        {% for value, label in categories %}
-                            <option value="{{ value }}"
-                                {% if selected_category == value %}selected{% endif %}>
-                                {{ label }}
-                            </option>
-                        {% endfor %}
-
-                    </select>
-                </div>
-
-                <div class="col-md-3 col-6">
-                    <select name="sort"
-                            class="form-select filter-select"
-                            onchange="this.form.submit()">
-
-                        <option value="newest"
-                            {% if sort_by == 'newest' %}selected{% endif %}>
-                            Newest First
-                        </option>
-
-                        <option value="oldest"
-                            {% if sort_by == 'oldest' %}selected{% endif %}>
-                            Oldest First
-                        </option>
-
-                    </select>
-                </div>
-
-                <div class="col-md-3 col-6 text-md-end">
-                    <a href="/" class="clear-link">
-                        Clear All Filters ↗
-                    </a>
-                </div>
-
-            </div>
-
-        </form>
-
-
-        <!-- ITEM CARDS -->
-        <div class="row g-4">
-
-            {% for item in items %}
-
-                <div class="col-lg-4 col-md-6">
-
-                    <a href="{% url 'item_detail' item.pk %}"
-                       class="text-decoration-none text-dark">
-
-                        <div class="card item-card">
-
-                            {% if item.image %}
-
-                                <img src="{{ item.image.url }}"
-                                     alt="{{ item.title }}"
-                                     class="item-image">
-
-                            {% else %}
-
-                                <div class="no-image">
-                                    Image not available
-                                </div>
-
-                            {% endif %}
-
-                            <div class="card-body">
-
-                                <span class="item-badge">
-                                    {{ item.get_item_type_display }}
-                                </span>
-
-                                <h5>{{ item.title }}</h5>
-
-                                <p class="item-meta mb-2">
-                                    Location: {{ item.location }}
-                                </p>
-
-                                <p class="item-description">
-                                    {{ item.description|truncatewords:15 }}
-                                </p>
-
-                                <div class="item-meta">
-                                    Reported date: {{ item.date }}
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </a>
-
-                </div>
-
-            {% empty %}
-
-                <div class="col-12">
-                    <div class="empty-state">
-                        <h3>No Items Found</h3>
-                        <p class="mb-3">
-                            No matching items are available right now.
-                            Try changing your search or filters.
-                        </p>
-                        <a href="{% url 'home' %}" class="brand">
-    <img src="{% static 'logo.png' %}"
-         alt="ReBelong Logo"
-         class="brand-logo">
-</a>tn-dark-custom">
-                            View All Items
-                        </a>
-                    </div>
-                </div>
-
-            {% endfor %}
-
-        </div>
-
-
-        <!-- PAGINATION -->
-        {% if page_obj.has_other_pages %}
-
-            <nav aria-label="Item pagination" class="mt-5">
-
-                <ul class="pagination justify-content-center">
-
-                    {% if page_obj.has_previous %}
-
-                        <li class="page-item">
-                            <a class="page-link"
-                               href="?q={{ search_query|urlencode }}&type={{ selected_type|urlencode }}&category={{ selected_category|urlencode }}&sort={{ sort_by|urlencode }}&page={{ page_obj.previous_page_number }}">
-                                Previous
-                            </a>
-                        </li>
-
-                    {% else %}
-
-                        <li class="page-item disabled">
-                            <span class="page-link">Previous</span>
-                        </li>
-
-                    {% endif %}
-
-                    <li class="page-item active">
-                        <span class="page-link">
-                            Page {{ page_obj.number }} of
-                            {{ page_obj.paginator.num_pages }}
-                        </span>
                     </li>
+                {% else %}
+                    <li class="page-item disabled"><span class="page-link">Next</span></li>
+                {% endif %}
+            </ul>
+        </nav>
+    {% endif %}
+</section>
 
-                    {% if page_obj.has_next %}
+<section class="mission-section">
+    <div class="container">
+        <h2 class="section-heading">Our Mission</h2>
+        <p class="section-subtitle">Bringing lost and found belongings back together.</p>
 
-                        <li class="page-item">
-                            <a class="page-link"
-                               href="?q={{ search_query|urlencode }}&type={{ selected_type|urlencode }}&category={{ selected_category|urlencode }}&sort={{ sort_by|urlencode }}&page={{ page_obj.next_page_number }}">
-                                Next
-                            </a>
-                        </li>
-
-                    {% else %}
-
-                        <li class="page-item disabled">
-                            <span class="page-link">Next</span>
-                        </li>
-
-                    {% endif %}
-
-                </ul>
-
-            </nav>
-
-        {% endif %}
-
-    </section>
-
-
-    <!-- OUR MISSION -->
-    <section class="mission-section">
-
-        <div class="container">
-
-            <h2 class="section-heading">Our Mission</h2>
-
-            <p class="section-subtitle">
-                Bringing lost and found belongings back together.
-            </p>
-
-            <div class="row g-4">
-
-                <div class="col-md-4">
-                    <div class="mission-card">
-                        <div class="mission-icon">⌕</div>
-                        <h5>Search & Discover</h5>
-                        <p>
-                            Find reported belongings through simple
-                            search and filtering.
-                        </p>
-                    </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="mission-card">
+                    <div class="mission-icon">⌕</div>
+                    <h5>Search & Discover</h5>
+                    <p>Find reported belongings through simple search and filtering.</p>
                 </div>
-
-                <div class="col-md-4">
-                    <div class="mission-card">
-                        <div class="mission-icon">♡</div>
-                        <h5>Reconnect</h5>
-                        <p>
-                            Help belongings find their way back
-                            to the people who value them.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="mission-card">
-                        <div class="mission-icon">✧</div>
-                        <h5>Community Driven</h5>
-                        <p>
-                            Every report and every connection
-                            makes our community stronger.
-                        </p>
-                    </div>
-                </div>
-
             </div>
 
+            <div class="col-md-4">
+                <div class="mission-card">
+                    <div class="mission-icon">♡</div>
+                    <h5>Reconnect</h5>
+                    <p>Help belongings find their way back to the people who value them.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="mission-card">
+                    <div class="mission-icon">✧</div>
+                    <h5>Community Driven</h5>
+                    <p>Every report and every connection makes our community stronger.</p>
+                </div>
+            </div>
         </div>
+    </div>
+</section>
 
-    </section>
+<footer>
+    <div class="footer-brand">RE BELONG</div>
+    <p>Everything Finds Its Way Home.</p>
+    <small>© 2026 ReBelong. All rights reserved.</small>
+</footer>
 
-
-    <!-- FOOTER -->
-    <footer>
-
-        <div class="footer-brand">RE BELONG</div>
-
-        <p>Everything Finds Its Way Home.</p>
-
-        <small>
-            © 2026 ReBelong. All rights reserved.
-        </small>
-
-    </footer>
-
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
-    </script>
-
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
